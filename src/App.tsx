@@ -186,7 +186,7 @@ const PROJECTS = [
 
 const EXPERIENCE = [
   {
-    role: 'Senior Software Engineer, Full-Stack', company: 'PikesSoft', period: 'Jun 2022 – Present',
+    role: 'Senior Software Engineer, Full-Stack', company: 'Soft Arc Labs', period: 'Jun 2022 – Present',
     points: [
       'Technical lead and sole full-stack developer across web and mobile products for Gulf and international clients.',
       'Wrote the company-wide clean coding standards and led the React Native trainee program.',
