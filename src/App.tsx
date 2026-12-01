@@ -8,7 +8,7 @@ import { ArrowDown, ArrowUpRight, ArrowLeft, ArrowRight, MapPin, Mail, Phone } f
 const PROFILE = {
   name: 'Hannan Azmat',
   full: 'Muhammad Hannan Azmat',
-  title: 'Full-Stack & Mobile Engineer',
+  title: 'Full-Stack, Mobile & AI Engineer',
   email: 'hannanazmat@gmail.com',
   phone: '+92 312 1719008',
   location: 'Lahore, Pakistan',
@@ -17,25 +17,28 @@ const PROFILE = {
   github: 'https://github.com/hannan-azmat',
 };
 
-const ROTATING = ['WEB APPS.', 'MOBILE APPS.', 'APIS.', 'PRODUCTS.'];
+const ROTATING = ['WEB APPS.', 'MOBILE APPS.', 'AI PRODUCTS.', 'APIS.'];
 
 const STATS = [
   { value: '6+', label: 'Years building' },
-  { value: '17', label: 'Products shipped' },
+  { value: '20', label: 'Products shipped' },
   { value: '2', label: 'App stores, solo' },
   { value: 'AR·EN', label: 'RTL & LTR' },
 ];
 
 const STACK = [
-  { title: 'Web', items: ['Next.js', 'React.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Material UI', 'Ant Design', 'Styled Components'] },
-  { title: 'Mobile', items: ['React Native', 'Flutter', 'Expo', 'iOS (Swift)', 'Push notifications', 'Deep linking', 'Bluetooth LE', 'Fastlane'] },
-  { title: 'Back end & APIs', items: ['Node.js', 'NestJS', 'Express', 'FastAPI', '.NET', 'REST', 'JWT / OAuth 2.0', 'Webhooks', 'Socket.IO'] },
-  { title: 'Data', items: ['PostgreSQL', 'MongoDB', 'TypeORM', 'Prisma', 'Migrations', 'Query tuning', 'Optimistic locking', 'RBAC'] },
-  { title: 'State & forms', items: ['Redux Toolkit', 'Redux Saga', 'TanStack Query', 'Axios', 'Formik', 'React Hook Form', 'Yup'] },
+  { title: 'Web', items: ['React 19', 'Next.js 16 App Router', 'TypeScript (strict)', 'JavaScript (ES6+)', 'Tailwind CSS v4', 'Material UI', 'Ant Design', 'Styled Components', 'Vite', 'Apollo Client', 'Angular'] },
+  { title: 'Mobile', items: ['React Native', 'Expo', 'Flutter', 'Dart', 'Kotlin (Android)', 'Swift (iOS)', 'Native modules', 'Push notifications', 'Deep linking', 'Bluetooth LE', 'Voice & video calls', 'Biometrics', 'Offline-first', 'Fastlane'] },
+  { title: 'AI & LLMs', items: ['OpenAI API', 'LLM integration', 'Embeddings', 'RAG', 'AI agents', 'Grounded content pipelines', 'AI image generation', 'OCR (Hugging Face)', 'Text-to-speech (EN / UR)'] },
+  { title: 'Back end & APIs', items: ['Node.js', 'NestJS', 'Express', 'Python', 'FastAPI', 'REST', 'GraphQL', '.NET', 'PHP', 'JWT / OAuth 2.0', 'Webhooks', 'Socket.IO', 'Swagger / OpenAPI'] },
+  { title: 'Data & caching', items: ['PostgreSQL', 'MongoDB', 'Firestore', 'MySQL', 'Redis', 'TypeORM', 'Prisma', 'Migrations', 'Query tuning', 'Optimistic locking', 'RBAC'] },
+  { title: 'State & forms', items: ['Redux Toolkit', 'Redux Saga', 'TanStack Query', 'Context API', 'Axios', 'Formik', 'React Hook Form', 'Yup'] },
   { title: 'Arabic & RTL', items: ['RTL / LTR', 'i18n', 'Bilingual AR/EN UI', 'Bilingual documents', 'Theming'] },
-  { title: 'Integrations', items: ['Flutterwave', 'Stripe', 'Twilio', 'Firebase', 'Google Maps', 'RevenueCat', 'AdMob', 'OpenAI API', 'Travel APIs'] },
-  { title: 'Quality & release', items: ['Jest', 'Sentry', 'SonarQube', 'ESLint + Husky', 'Snyk / OWASP', 'GitHub · GitLab · Bitbucket'] },
-  { title: 'AI-assisted dev', items: ['Claude (primary)', 'Cursor', 'Antigravity', 'OpenCode'] },
+  { title: 'Payments & integrations', items: ['Flutterwave', 'Stripe', 'RevenueCat', 'AdMob', 'Twilio (SMS / WhatsApp)', 'Firebase', 'Google Maps', 'HubSpot', 'Travel APIs'] },
+  { title: 'Quality & security', items: ['Jest', 'E2E testing', 'Mobile test automation', 'Sentry', 'SonarQube', 'ESLint + Husky', 'Snyk / OWASP', 'Code review'] },
+  { title: 'DevOps & release', items: ['AWS (EC2, ECS, S3)', 'Vercel', 'Docker', 'GitHub Actions', 'Fastlane', 'Feature flags', 'Git · GitHub · GitLab · Bitbucket'] },
+  { title: 'AI-assisted dev', items: ['Claude Code', 'Claude', 'Cursor', 'Antigravity', 'OpenCode'] },
+  { title: 'Practice', items: ['System design', 'Clean architecture', 'Technical leadership', 'Mentoring', 'Agile / Scrum', 'API specification', 'Estimation'] },
 ];
 
 const PROJECTS = [
@@ -65,8 +68,9 @@ const PROJECTS = [
       'Closed a production lead-ownership concurrency defect with an ownership guard, optimistic locking on a version column and real-time reassignment events, eliminating duplicate assignment.',
       'Modelled permissions so new modules can be added without reworking access logic.',
       'Authored the API specs, screen-flow diagrams and phased estimate that aligned the client before build.',
+      'Integrated HubSpot into the CRM and admin portal.',
     ],
-    tags: ['Next.js', 'Expo', 'RBAC', 'Optimistic locking', 'WebSockets'],
+    tags: ['Next.js', 'Expo', 'RBAC', 'Optimistic locking', 'WebSockets', 'HubSpot'],
   },
   {
     title: 'Fleet Tracking Platform', category: 'Logistics · Subscriptions', role: 'Sole full-stack developer', platforms: ['Web'],
@@ -74,6 +78,7 @@ const PROJECTS = [
     points: [
       'Flutterwave payments end to end (checkout, webhooks, limits, verification), replacing manual reconciliation with self-service subscriptions.',
       'Restructured sign-up and device activation so customers onboard without contacting support.',
+      'Built the companion Flutter mobile app and submitted it to Google Play and the App Store.',
     ],
     tags: ['NestJS', 'PostgreSQL', 'Flutterwave', 'Next.js'],
   },
@@ -168,19 +173,44 @@ const PROJECTS = [
     tags: ['React Native', 'Wallet', 'Chat'],
   },
   {
-    title: '3D Model Viewer', category: 'iOS · Proof of concept', role: 'Solo developer', platforms: ['Mobile'],
-    summary: 'Native iOS app for viewing, inspecting and interacting with glTF/GLB 3D models, the standard in medical, dental, architectural and product-design workflows.',
-    points: ['Built solo as a client proof-of-concept, covering end-to-end iOS development from project setup to App Store submission readiness.'],
-    tags: ['iOS', 'Swift', 'glTF / GLB', '3D'],
+    title: 'AI Group Messaging App', category: 'Consumer · AI', role: 'Developer', platforms: ['Mobile'],
+    summary: 'WhatsApp-style group chat with AI built in: images are generated automatically from the messages people send.',
+    points: [
+      'Worked on an AI agent that talks with other users on a person’s behalf when they are unavailable, so conversations keep moving.',
+      'Hands-on with LLM models, embeddings and RAG as part of the AI product work.',
+    ],
+    tags: ['LLMs', 'Embeddings', 'RAG', 'AI agents', 'Image generation'],
   },
   {
-    title: 'Drawing Annotation Tool', category: 'iOS / iPadOS · Proof of concept', role: 'Developer', platforms: ['Mobile'],
+    title: 'Photo-to-Audio Reader App', category: 'Consumer · AI', role: 'Developer', platforms: ['Mobile'],
+    summary: 'Photograph a book page and hear it read aloud in English or Urdu.',
+    points: [
+      'Pipeline that extracts text with Hugging Face OCR models and passes it to a text-to-speech worker.',
+      'Generates spoken English and Urdu audio from the extracted text, turning printed pages into audio.',
+      'Submitted to Google Play and the App Store.',
+    ],
+    tags: ['Flutter', 'OCR', 'Text-to-speech', 'Hugging Face'],
+  },
+  {
+    title: 'Mobile Game', category: 'Games · Flutter', role: 'Developer', platforms: ['Mobile'],
+    summary: 'A casual game built entirely in Flutter.',
+    points: ['Built the game in Flutter and submitted it to Google Play and the App Store.'],
+    tags: ['Flutter', 'Dart', 'Google Play', 'App Store'],
+  },
+  {
+    title: '3D Model Viewer', category: 'Flutter · Proof of concept', role: 'Solo developer', platforms: ['Mobile'],
+    summary: 'Flutter app for viewing, inspecting and interacting with glTF/GLB 3D models, the standard in medical, dental, architectural and product-design workflows.',
+    points: ['Built solo as a client proof-of-concept, from project setup to App Store submission readiness.'],
+    tags: ['Flutter', 'iOS', 'glTF / GLB', '3D'],
+  },
+  {
+    title: 'Drawing Annotation Tool', category: 'Flutter · Proof of concept', role: 'Developer', platforms: ['Mobile'],
     summary: 'Professional telestration over live camera feeds, photos and videos, for medical and sports-style workflows.',
     points: [
-      'Drawing layer and background media share the same pan/zoom transform.',
+      'Drawing layer and background media share one pan/zoom transform, so annotations stay aligned.',
       'Drawings can be sent to an HDMI-connected external display in a “lines only” mode.',
     ],
-    tags: ['iOS', 'iPadOS', 'Swift', 'Camera', 'External display'],
+    tags: ['Flutter', 'iOS', 'iPadOS', 'Camera', 'External display'],
   },
 ];
 
@@ -324,7 +354,7 @@ export default function App() {
           </h1>
           <p className="mt-10 max-w-2xl text-lg md:text-xl text-mute leading-relaxed" style={{ animation: 'fade-up .8s ease-out .5s both' }}>
             <span className="inline-block h-2 w-2 rounded-full bg-accent mr-2 align-middle" />
-            <span className="text-ink">Hi, I’m Hannan</span>, a full-stack and mobile engineer in Lahore, owning products from the PostgreSQL schema to the shipped interface.
+            <span className="text-ink">Hi, I’m Hannan</span>, a full-stack, mobile and AI engineer in Lahore, owning products from the database schema to the shipped interface.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3" style={{ animation: 'fade-up .8s ease-out .65s both' }}>
             <Pill href="#work" dark>See my work <ArrowDown className="h-4 w-4" /></Pill>
@@ -344,10 +374,10 @@ export default function App() {
             <Reveal><h2 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-10">About</h2></Reveal>
             <Reveal delay={0.08}>
               <p className="text-2xl md:text-4xl font-semibold leading-snug tracking-tight">
-                Six years owning products end to end, several as the sole developer on the stack. Shipped to both app stores, built live web platforms and delivered Arabic-first, bilingual experiences with full RTL/LTR handling.
+                Six years owning products end to end, several as the sole developer on the stack. Shipped React Native, Expo and Flutter apps to both stores, built live Next.js 16 and React 19 platforms in strict TypeScript, and delivered Arabic-first, bilingual experiences with full RTL/LTR handling.
               </p>
               <p className="mt-8 text-lg text-mute leading-relaxed max-w-2xl">
-                I design PostgreSQL schemas with migrations and query tuning, architect codebases to stay simple as they grow, integrate payments, messaging and travel APIs, and debug hard production problems. I write the API specs and screen-flow diagrams that align clients before build, and authored the engineering standards used across my company’s teams.
+                I build with LLMs every day, from a retrieval-grounded OpenAI pipeline that rejects any figure its sources don’t contain to AI agents and RAG, and I work AI-first with Claude Code and Cursor. I design PostgreSQL, MongoDB and Firestore data models, build Node.js, NestJS and FastAPI back ends, run releases with Fastlane and GitHub Actions on AWS and Vercel, and debug hard production problems. I write the API specs and screen-flow diagrams that align clients before build, and authored the engineering standards used across my company’s teams.
               </p>
             </Reveal>
             <Reveal delay={0.16} className="mt-12 grid grid-cols-2 gap-4 xl:grid-cols-4">
