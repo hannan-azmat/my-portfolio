@@ -279,11 +279,9 @@ export default function App() {
   const [filter, setFilter] = useState('All');
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
-  const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setWord((w) => (w + 1) % ROTATING.length), 2200);
     return () => clearInterval(t);
   }, []);
@@ -365,13 +363,13 @@ export default function App() {
           {/* Photo, right end: B&W cut-out whose head pops out of the disc; a rotating skills ring appears on hover */}
           <Reveal className="md:justify-self-end w-full max-w-md mx-auto md:mx-0">
             <div className="group relative aspect-square w-full [container-type:inline-size]">
-              <svg aria-hidden viewBox="0 0 200 200" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 group-hover:opacity-100 [animation:spin_18s_linear_infinite]">
+              <svg aria-hidden viewBox="0 0 200 200" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 group-hover:opacity-100 [@media(hover:none)]:opacity-100 spin-ring [animation:spin_18s_linear_infinite]">
                 <defs><path id="skills-ring" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" /></defs>
                 <text fontSize="9.5" fontFamily="Geist Mono, monospace" letterSpacing="2.2" fill="#2145f5" fontWeight="500">
                   <textPath href="#skills-ring">FULL-STACK • MOBILE • FLUTTER • NEXT.JS • REACT NATIVE • POSTGRESQL •</textPath>
                 </text>
               </svg>
-              <div aria-hidden className="absolute inset-[7%] rounded-full border border-dashed border-ink/25 transition-opacity duration-500 group-hover:opacity-0" />
+              <div aria-hidden className="absolute inset-[7%] rounded-full border border-dashed border-ink/25 transition-opacity duration-500 group-hover:opacity-0 [@media(hover:none)]:opacity-0" />
               <div aria-hidden className="absolute inset-[12%] rounded-full border border-ink bg-[#e9e6df] transition-transform duration-500 group-hover:scale-[0.98]" />
               {/* image layer is taller than the disc so the head can rise above it */}
               <div className="absolute left-[12%] w-[76%] top-[-12%] h-full origin-bottom transition-transform duration-500 ease-out group-hover:scale-[0.98]"
@@ -404,7 +402,7 @@ export default function App() {
           ))}
         </div>
 
-        <div className="relative pb-6" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+        <div className="relative pb-6" onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)} onPointerLeave={() => setPaused(false)}>
           {/* peeking cards behind */}
           <div aria-hidden className="absolute inset-x-8 bottom-0 top-6 rounded-[2rem] bg-accent/90" />
           <div aria-hidden className="absolute inset-x-4 bottom-3 top-3 rounded-[2rem] border border-line bg-[#ece9e2]" />
@@ -460,7 +458,7 @@ export default function App() {
                 className={`relative h-2 overflow-hidden rounded-full transition-[width,background-color] duration-500 ${i === idx ? 'w-12' : 'w-4'} bg-ink/15 hover:bg-ink/30`}>
                 {i === idx && (
                   <span className="absolute inset-0 origin-left rounded-full bg-ink"
-                    style={{ animation: 'deck-progress 7000ms linear forwards', animationPlayState: paused || reduce ? 'paused' : 'running' }}
+                    style={{ animation: 'deck-progress 7000ms linear forwards', animationPlayState: paused ? 'paused' : 'running' }}
                     onAnimationEnd={() => go(1)} />
                 )}
               </button>
@@ -551,7 +549,7 @@ export default function App() {
         @keyframes orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
         @keyframes orbit-rev{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
         @keyframes deck-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-        @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+        @media (prefers-reduced-motion:reduce){.spin-ring{animation:none!important}}
       `}</style>
     </div>
   );
